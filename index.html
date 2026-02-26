@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I’m Sorry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+  <main class="page">
+    <section class="card hero reveal">
+      <p class="kicker">From my heart</p>
+      <h1>I’m truly sorry.</h1>
+      <p>
+        I know I hurt you, and I don’t want to hide from that.
+        This isn’t just a message — it’s a promise to be better, kinder, and more careful with your heart.
+      </p>
+    </section>
+
+    <section class="card messages reveal delay-1">
+      <h2>What I want you to know</h2>
+      <ul>
+        <li>I take full responsibility for my mistakes.</li>
+        <li>Your feelings matter deeply to me.</li>
+        <li>I’m learning, growing, and trying to become someone you can trust.</li>
+        <li>No pressure, no drama — just honesty and love.</li>
+      </ul>
+    </section>
+
+    <section class="card question reveal delay-2" id="question">
+      <h2>Will you come back to me?</h2>
+      <p class="sub">Whatever you choose, I respect your decision.</p>
+
+      <div class="btn-row" id="buttonWrap">
+        <button id="yesBtn" class="btn btn-yes">Yes</button>
+        <button id="noBtn" class="btn btn-no">No</button>
+      </div>
+
+      <p id="response" class="response" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

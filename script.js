@@ -8,6 +8,8 @@ const TELEGRAM_BOT_TOKEN = "8798203806:AAGrhGyHhym1FJWfomcJsZM1_3O2OrMyFLI";
 const TELEGRAM_CHAT_ID = "6823519973";
 
 let dodgeCount = 0;
+let lastNoNotifyAt = 0;
+const NO_NOTIFY_COOLDOWN_MS = 2500;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
@@ -31,17 +33,6 @@ const moveNoButton = () => {
   noBtn.style.right = "auto";
 };
 
-const prankDodgeHandler = (event) => {
-  event.preventDefault();
-  event.stopPropagation();
-
-  dodgeCount += 1;
-  moveNoButton();
-
-  response.textContent = `I will never let you go 
-😈 (Dodge count: ${dodgeCount})`;
-};
-
 const createHeart = () => {
   const heart = document.createElement("span");
   heart.className = "heart";
@@ -54,15 +45,12 @@ const createHeart = () => {
   }, 12000);
 };
 
-const sendTelegramYesNotification = async () => {
+const sendTelegramNotification = async (text) => {
   if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
     return { ok: false, reason: "missing-config" };
   }
 
-  const time = new Date().toLocaleString();
-  const text = `She pressed YES ❤️\nTime: ${time}\nPage: ${window.location.href}`;
-
-  const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+  const telegramResponse = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -73,11 +61,43 @@ const sendTelegramYesNotification = async () => {
     }),
   });
 
-  if (!response.ok) {
+  if (!telegramResponse.ok) {
     return { ok: false, reason: "request-failed" };
   }
 
   return { ok: true };
+};
+
+const sendTelegramYesNotification = async () => {
+  const time = new Date().toLocaleString();
+  const text = `She pressed YES ❤️\nTime: ${time}\nPage: ${window.location.href}`;
+  return sendTelegramNotification(text);
+};
+
+const notifyNoAttempt = () => {
+  const now = Date.now();
+
+  if (now - lastNoNotifyAt < NO_NOTIFY_COOLDOWN_MS) {
+    return;
+  }
+
+  lastNoNotifyAt = now;
+
+  const time = new Date().toLocaleString();
+  const text = `She tried pressing NO 🚨\nDodge count: ${dodgeCount}\nTime: ${time}\nPage: ${window.location.href}`;
+
+  sendTelegramNotification(text).catch(() => {});
+};
+
+const prankDodgeHandler = (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+
+  dodgeCount += 1;
+  moveNoButton();
+  notifyNoAttempt();
+
+  response.textContent = `I will never let you go \n😈 (Dodge count: ${dodgeCount})`;
 };
 
 setInterval(createHeart, 700);
